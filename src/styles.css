@@ -1,0 +1,143 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@layer base {
+  @font-face {
+    font-family: "Cormorant Garamond";
+    font-style: italic;
+    font-weight: 500 600;
+    font-display: swap;
+    src: url("https://fonts.gstatic.com/s/cormorantgaramond/v16/co3ZmX5slCNuHLi8bLeY9MK7whWMhyjornFLsS6V7w.woff2") format("woff2");
+  }
+}
+
+/* Load via Google Fonts CDN */
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@300;400;500;600;700&display=swap");
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-onyx: var(--onyx);
+  --color-basalt: var(--basalt);
+  --color-charcoal: var(--charcoal);
+  --color-bone: var(--bone);
+  --color-silver: var(--silver);
+  --color-crimson: var(--crimson);
+
+  --font-serif: "Cormorant Garamond", "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --ease-luxury: cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+:root {
+  --radius: 0.25rem;
+
+  --onyx: #0e0e0e;
+  --basalt: #161616;
+  --charcoal: #1f1f1f;
+  --bone: #f4f4f1;
+  --silver: #b8b8b3;
+  --crimson: #6b0a1d;
+
+  --background: var(--onyx);
+  --foreground: var(--bone);
+  --card: var(--basalt);
+  --card-foreground: var(--bone);
+  --popover: var(--basalt);
+  --popover-foreground: var(--bone);
+  --primary: var(--bone);
+  --primary-foreground: var(--onyx);
+  --secondary: var(--charcoal);
+  --secondary-foreground: var(--bone);
+  --muted: var(--charcoal);
+  --muted-foreground: var(--silver);
+  --accent: var(--crimson);
+  --accent-foreground: var(--bone);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: var(--bone);
+  --border: rgba(244, 244, 241, 0.08);
+  --input: rgba(244, 244, 241, 0.12);
+  --ring: var(--silver);
+}
+
+.dark {
+  --background: var(--onyx);
+  --foreground: var(--bone);
+}
+
+@keyframes slow-pan {
+  0% { transform: scale(1.0); }
+  100% { transform: scale(1.12); }
+}
+@keyframes reveal-up {
+  from { transform: translateY(40px); opacity: 0; filter: blur(8px); }
+  to { transform: translateY(0); opacity: 1; filter: blur(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes line-grow {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+@layer utilities {
+  .animate-slow-pan { animation: slow-pan 24s var(--ease-luxury) forwards; }
+  .animate-reveal { animation: reveal-up 1.4s var(--ease-luxury) both; }
+  .animate-fade { animation: fade-in 2s ease both; }
+  .animate-marquee { animation: marquee 40s linear infinite; }
+  .animate-line { transform-origin: top; animation: line-grow 2s var(--ease-luxury) both; }
+  .hide-scrollbar::-webkit-scrollbar { display: none; }
+  .hide-scrollbar { scrollbar-width: none; }
+  .text-balance { text-wrap: balance; }
+  .text-pretty { text-wrap: pretty; }
+  .grain {
+    background-image: radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 3px 3px;
+  }
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { background: var(--onyx); }
+  body {
+    background: var(--onyx);
+    color: var(--bone);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "ss01", "ss02";
+  }
+  ::selection { background: var(--crimson); color: var(--bone); }
+}
